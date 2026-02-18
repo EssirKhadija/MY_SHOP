@@ -1,0 +1,154 @@
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cart-item-details h5 {
+  margin: 0;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.cart-item-price {
+  color: #ff1461;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.qty-display {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-item-total {
+  text-align: right;
+  min-width: 80px;
+}
+
+.cart-item-total p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-cart p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.order-summary {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+}
+
+.order-summary h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.total-row {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0a0a0a;
+  padding: 16px 0;
+}
+
+.total-price {
+  color: #ff1461;
+  font-size: 1.5rem;
+}
+
+body.dark .cart-item {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark .order-summary {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark .summary-row {
+  color: #aaa;
+}
+
+body.dark .total-row {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .cart-item {
+    grid-template-columns: 60px 1fr auto;
+  }
+
+  .cart-item-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cart-item-qty {
+    order: -1;
+    grid-column: 1 / 2;
+  }
+
+  .order-summary {
+    position: relative;
+    top: 0;
+    margin-top: 24px;
+  }
+}
